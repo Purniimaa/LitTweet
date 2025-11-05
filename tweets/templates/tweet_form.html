@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Mytweets
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center fst-italic mt-4">Welcome to LitTweet</h1>
+
+<h2>
+    {% if form.instance.pk %}
+        Edit Tweet
+    {% else %}
+        Create Tweet
+    {% endif %}
+</h2>
+
+<form method="POST" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-warning" type="submit">
+        {% if form.instance.pk %}Update Tweet{% else %}Create Tweet{% endif %}
+    </button>
+</form>
+
+<a href="{% url 'tweet_list' %}">Back to tweet list</a>
+{% endblock %}

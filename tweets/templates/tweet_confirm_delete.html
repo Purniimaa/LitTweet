@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Mytweets
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center  mt-4">Are you sure?</h1>
+<form method="POST">
+    {% csrf_token %}
+    <div class="delete text-center">
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-success" href="{% url 'tweet_list' %}">Cancel</a>
+    </div>
+</form>
+
+{% endblock %}
